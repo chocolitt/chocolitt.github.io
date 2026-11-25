@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 
 
 SITE = "https://www.daniellitt.com"
+EXPECTED_PUBLICATION_COUNT = 33
 PRESERVED_STANDALONE = {
     "/fermat_fano_real_mesh_web.html",
     "/published-paper-reviews.html",
@@ -50,7 +51,7 @@ EXPECTED_VISUAL_FIDELITY = {
     "/publications-and-preprints": {
         "media-publications": 1,
         "fidelity-grid--sidebar": 2,
-        "publication-citation": 32,
+        "publication-citation": EXPECTED_PUBLICATION_COUNT,
     },
     "/teaching": {"media-teaching-portrait": 1, "media-teaching-divider": 1, "fidelity-grid--two": 2},
     "/about": {"media-about": 1},
@@ -269,11 +270,11 @@ def main() -> int:
             failures.append(f"duplicate content legacyPath {legacy_path}: {', '.join(sources)}")
 
     publications_source = (content_root / "publications.yaml").read_text(encoding="utf-8")
-    if publications_source.count("            - title: |-") != 32:
-        failures.append("structured publications source must contain exactly 32 records")
+    if publications_source.count("            - title: |-") != EXPECTED_PUBLICATION_COUNT:
+        failures.append(f"structured publications source must contain exactly {EXPECTED_PUBLICATION_COUNT} records")
     for field in ("citation: |-", "abstract: |-"):
-        if publications_source.count(field) != 32:
-            failures.append(f"structured publications source must contain 32 {field[:-3]} fields")
+        if publications_source.count(field) != EXPECTED_PUBLICATION_COUNT:
+            failures.append(f"structured publications source must contain {EXPECTED_PUBLICATION_COUNT} {field[:-3]} fields")
 
     blog_paths = set()
     for source in (content_root / "blog").glob("*.md"):
@@ -469,8 +470,9 @@ def main() -> int:
                 failures.append(f"{path}: missing archive label {archive_label!r}")
 
         if path == "/publications-and-preprints":
-            if text.count('class="publication-abstract"') != 32 or text.count("<summary>Abstract</summary>") != 32:
-                failures.append(f"{path}: expected 32 native collapsible abstract controls")
+            if (text.count('class="publication-abstract"') != EXPECTED_PUBLICATION_COUNT
+                    or text.count("<summary>Abstract</summary>") != EXPECTED_PUBLICATION_COUNT):
+                failures.append(f"{path}: expected {EXPECTED_PUBLICATION_COUNT} native collapsible abstract controls")
             for delimiter in (r"\(", r"\)", r"\[", r"\]", "$"):
                 expected_count = publications_source.count(delimiter)
                 actual_count = text.split("<article", 1)[-1].split("</article>", 1)[0].count(delimiter)

@@ -183,6 +183,15 @@ page:
               abstract: |-
                 We present a short, digested, human-verified version of the recent OpenAI-generated counterexample to the Erdős unit distance conjecture, and a sequence of reflections on it. The argument relies crucially on ideas that may, at least in retrospect, be attributed to Ellenberg-Venkatesh, Golod-Shafarevich, and Hajir-Maire-Ramakrishna.
               quoted: false
+        - heading: "Expository"
+          publications:
+            - title: |-
+                Irrationality and differential equations: the work of Calegari, Dimitrov, and Tang
+              citation: |-
+                (<a href="https://arxiv.org/abs/2611.31507">arXiv version</a>, 2026, prepared for the 2027 JMM Current Events Bulletin)
+              abstract: |-
+                Beautiful recent work of Calegari, Dimitrov, and Tang has given new methods for proving irrationality of certain arithmetically interesting constants, notably \(L(2, \chi_{-3})\), building on ideas of Siegel, André, Bost-Charles, and others. This note is meant to explain some of this work for the 2027 JMM Current Events Bulletin, and to situate it in context of some results and conjectures in arithmetic and algebraic geometry.
+              quoted: false
     - sidebar:
         heading: |-
           Classical Algebraic Geometry
