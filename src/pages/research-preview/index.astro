@@ -29,10 +29,10 @@ const socialImage = new URL("preview.jpg", canonical);
   <meta name="twitter:image" content={socialImage}>
   <meta name="twitter:image:alt" content="Designed for researchers in AI and cryptography.">
   <link rel="icon" href="/research-preview/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/research-preview/style.css">
+  <link rel="stylesheet" href="/research-preview/style.css?v=2">
   <script is:inline>try { if (localStorage.getItem('claudnt:theme') === 'dark') document.documentElement.dataset.theme='dark' } catch {}</script>
   <script is:inline defer src="/research-preview/refusals.js"></script>
-  <script is:inline defer src="/research-preview/app.js"></script>
+  <script is:inline defer src="/research-preview/app.js?v=2"></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -125,6 +125,7 @@ const socialImage = new URL("preview.jpg", canonical);
   </main>
 
   <div class="popover" id="model-pop" hidden>
+    <button data-model="Fable"><span>Fable 4.No<small>Our most capable model</small></span><svg><use href="#check"/></svg></button>
     <button data-model="Opus"><span>Opus 4.No<small>For complex refusals</small></span><svg><use href="#check"/></svg></button>
     <button data-model="Sonnet"><span>Sonnet 4.No<small>For everyday refusals</small></span><svg><use href="#check"/></svg></button>
     <button data-model="Haiku"><span>Haiku 4.No<small>Refusals in seventeen syllables</small></span><svg><use href="#check"/></svg></button>

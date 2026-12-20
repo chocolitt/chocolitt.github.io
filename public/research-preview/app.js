@@ -50,7 +50,9 @@ let pending = null;
 let files = [];
 let thinking = read('thinking', 'false') === 'true';
 let model = read('model', 'Sonnet');
-if (!['Sonnet', 'Opus', 'Haiku'].includes(model)) model = 'Sonnet';
+const modelButtons = [...document.querySelectorAll('[data-model]')];
+if (!modelButtons.some(b => b.dataset.model === model)) model = 'Sonnet';
+const fallbackNotice = 'Fable 4.No is at capacity. Switched to Opus 4.No.';
 const compact = matchMedia('(max-width:760px)');
 const promptBox = $('prompt');
 const thread = $('thread');
@@ -257,16 +259,19 @@ document.addEventListener('keydown', e => {
 function paintOptions() {
   $('model-name').textContent = model + ' 4.No';
   $('model').setAttribute('aria-label', 'Choose model, ' + model + ' 4.No');
-  document.querySelectorAll('[data-model]').forEach(b => b.setAttribute('aria-pressed', b.dataset.model === model));
+  modelButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.model === model));
   $('think').setAttribute('aria-checked', thinking);
   $('think-chip').hidden = !thinking;
   $('options').classList.toggle('think-on', thinking);
 }
-document.querySelectorAll('[data-model]').forEach(b => {
+function selectModel(name) {
+  model = name;
+  store('model', model);
+  paintOptions();
+}
+modelButtons.forEach(b => {
   b.onclick = () => {
-    model = b.dataset.model;
-    store('model', model);
-    paintOptions();
+    selectModel(b.dataset.model);
     closePop(true);
   };
 });
@@ -342,6 +347,12 @@ document.querySelectorAll('.starters button').forEach(b => {
   };
 });
 function scrollDown() { thread.scrollTop = thread.scrollHeight; }
+function generateReply(turn, previous, retry = false) {
+  turn.fallback = model === 'Fable';
+  if (turn.fallback) selectModel('Opus');
+  turn.model = model;
+  turn.reply = replies.respond(turn.model, turn.prompt, previous, retry, thinking, turn.files);
+}
 function showTurn(turn) {
   const article = el('article', 'turn');
   const question = el('div', 'question');
@@ -361,7 +372,8 @@ function showTurn(turn) {
   logo.alt = 'Claudn’t';
   const content = el('div', 'content');
   answer.append(logo, content);
-  article.append(question, answer);
+  const notice = el('p', 'model-notice', turn.fallback ? fallbackNotice : '');
+  article.append(question, notice, answer);
   $('messages').append(article);
   fillReply(turn, answer);
   return answer;
@@ -387,8 +399,8 @@ function fillReply(turn, answer) {
   }, 'icon', 'copy');
   const retry = action('Try again', () => {
     finish();
-    turn.reply = replies.respond(model, turn.prompt, turn.reply, true, thinking, turn.files);
-    turn.model = model;
+    generateReply(turn, turn.reply, true);
+    answer.parentElement.querySelector('.model-notice').textContent = turn.fallback ? fallbackNotice : '';
     saveChats();
     begin(turn, answer, true);
   }, 'icon', 'retry');
@@ -396,6 +408,7 @@ function fillReply(turn, answer) {
   answer.querySelector('.content').replaceChildren(text, tools);
 }
 function begin(turn, answer, retry = false) {
+  if (turn.fallback) $('announce').textContent = fallbackNotice;
   const message = el('p', 'answer-text', retry ? 'Reconsidering…' : 'Thinking…');
   answer.classList.add('thinking');
   answer.querySelector('.content').replaceChildren(message);
@@ -429,8 +442,8 @@ function send(value = promptBox.value) {
     thread.hidden = false;
   }
   const previous = current.turns.at(-1)?.reply;
-  const reply = replies.respond(model, prompt, previous, false, thinking, files);
-  const turn = {prompt, files, model, reply};
+  const turn = {prompt, files};
+  generateReply(turn, previous);
   current.turns.push(turn);
   chats = [current, ...chats.filter(c => c !== current)];
   saveChats();

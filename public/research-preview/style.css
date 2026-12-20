@@ -146,6 +146,9 @@ dialog::backdrop{background:var(--back)}
 .question{width:fit-content;max-width:88%;margin-left:auto;background:var(--bubble);border-radius:1.25rem;padding:.8rem 1.13rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.04rem;line-height:1.55}
 .question .file-label{display:flex;align-items:center;gap:.4rem;color:var(--soft);font-size:.88rem;white-space:normal;overflow-wrap:anywhere}
 .file-label svg{width:1rem}
+.model-notice:empty{display:none}
+.model-notice{display:flex;align-items:center;gap:.9rem;margin-top:1.6rem;color:var(--ui);font-size:.875rem;text-align:center;text-wrap:balance}
+.model-notice::before,.model-notice::after{content:"";flex:1;min-width:1rem;height:1px;background:var(--line)}
 .answer{display:flex;align-items:flex-start;gap:.85rem;margin-top:1.8rem}
 .answer img{width:2.05rem;height:auto;margin-top:.02rem}
 .answer-text{font:400 1.26rem/1.62 var(--serif);letter-spacing:-.018em;white-space:pre-line;overflow-wrap:anywhere}
