@@ -52,7 +52,7 @@ let thinking = read('thinking', 'false') === 'true';
 let model = read('model', 'Sonnet');
 const modelButtons = [...document.querySelectorAll('[data-model]')];
 if (!modelButtons.some(b => b.dataset.model === model)) model = 'Sonnet';
-const fallbackNotice = 'Fable 4.No is at capacity. Switched to Opus 4.No.';
+const fallbackNotice = 'Your request violated a Fable 4.No safeguard. Switched to Opus 4.No as a fallback.';
 const compact = matchMedia('(max-width:760px)');
 const promptBox = $('prompt');
 const thread = $('thread');
