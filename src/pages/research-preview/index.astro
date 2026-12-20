@@ -1,0 +1,143 @@
+---
+const isPreview = import.meta.env.PUBLIC_SITE_ENV === "preview";
+const canonical = new URL("/research-preview/", Astro.site);
+const socialImage = new URL("preview.jpg", canonical);
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Research Preview</title>
+  <link rel="canonical" href={canonical} />
+  {isPreview && <meta name="robots" content="noindex,nofollow" />}
+  <meta property="og:url" content={canonical} />
+  <meta name="description" content="A new model for researchers in AI and cryptography.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research Preview">
+  <meta property="og:description" content="A new model for researchers in AI and cryptography.">
+  <meta property="og:image" content={socialImage}>
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Designed for researchers in AI and cryptography.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research Preview">
+  <meta name="twitter:description" content="A new model for researchers in AI and cryptography.">
+  <meta name="twitter:image" content={socialImage}>
+  <meta name="twitter:image:alt" content="Designed for researchers in AI and cryptography.">
+  <link rel="icon" href="/research-preview/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/research-preview/style.css">
+  <script is:inline>try { if (localStorage.getItem('claudnt:theme') === 'dark') document.documentElement.dataset.theme='dark' } catch {}</script>
+  <script is:inline defer src="/research-preview/refusals.js"></script>
+  <script is:inline defer src="/research-preview/app.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="panel" viewBox="0 0 24 24"><rect x="2.8" y="4" width="18.4" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="chats" viewBox="0 0 24 24"><path d="M17.7 9.4c0 3.7-3.4 6.6-7.7 6.6a9 9 0 0 1-3.2-.6l-4.3 1.3 1.2-3.5A6 6 0 0 1 2.3 9.4C2.3 5.7 5.7 3 10 3s7.7 2.7 7.7 6.4Z"/><path d="M9 18.7c1.25 1.38 4.6 2.45 7.8 1.25l4.4 1.3-1.1-3.4a5.8 5.8 0 0 0-.2-8.1"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.5 9a2.56 2.56 0 1 1 4.1 2.2c-1 .7-1.6 1.1-1.6 2.4m0 3h.01"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.1A9.2 9.2 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.3 1.3m11.4 11.4L19 19M5 19l1.3-1.3M17.7 6.3 19 5"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" height="13" width="13" rx="2.5"/><path d="M15.6 5V4.8A2 2 0 0 0 13.5 3H5.1A2.1 2.1 0 0 0 3 5.1v8.5c0 1.2.8 2.2 2 2.2"/></symbol>
+    <symbol id="retry" viewBox="0 0 24 24"><path d="M4 4v5h5M4.4 8.7A8.5 8.5 0 1 1 4 14"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l.7 13a2 2 0 0 0 2 2h6.6a2 2 0 0 0 2-2L18 6m-8 4v7m4-7v7"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M9 13h6m-6 4h4"/></symbol>
+    <symbol id="idea" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8.5 15.2C8.5 13 5 12 5 8.5a7 7 0 0 1 14 0c0 3.5-3.5 4.5-3.5 6.7Z"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01" stroke-width="3"/></symbol>
+    <symbol id="poem" viewBox="0 0 24 24"><path d="M6 18.3 7 11l7.3-7.2a4.1 4.1 0 1 1 5.8 5.8L17 12.8l-4 .5 1.1 2.4-1.8 1.7Z" fill="var(--tint)"/><path d="M3 21 16.5 7.5"/></symbol>
+    <symbol id="math" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5" fill="var(--tint)"/><path d="M8 6.6h8m-8 4h.01m4 0H12m4 0H16M8 14h.01m4 0H12m4 0v3.5m-8 0h.01m4 0H12" stroke-width="1.9"/></symbol>
+    <symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="var(--tint)"/><path d="M8 14a4.6 4.6 0 0 0 8 0"/><path d="M9 9v.6m6-.6v.6" stroke-width="2.2"/></symbol>
+    <symbol id="thumb" viewBox="0 0 24 24"><path d="M8 20h9.4a2.4 2.4 0 0 0 2.4-1.8l1.6-7A2 2 0 0 0 19.5 9h-5l.8-3.4a3.2 3.2 0 0 0-3.3-4L10.5 6 7 10v9.5Z" fill="var(--tint)"/><rect x="2.5" y="9.5" width="4.7" height="11" rx="1" fill="var(--tint)"/></symbol>
+  </svg>
+
+  <button id="scrim" aria-label="Close sidebar" tabindex="-1" hidden></button>
+  <aside id="rail" aria-label="Chats">
+    <div class="rail-head">
+      <button class="icon" id="sidebar" aria-label="Open sidebar" aria-expanded="false" title="Open sidebar"><svg><use href="#panel"/></svg></button>
+      <span class="wordmark expanded">Claudn’t</span>
+    </div>
+    <nav>
+      <button id="new" title="New chat" aria-label="New chat"><span class="rail-icon"><svg class="add"><use href="#plus"/></svg></span><span class="expanded">New chat</span></button>
+      <button id="find" title="Search chats" aria-label="Search chats"><span class="rail-icon"><svg><use href="#search"/></svg></span><span class="expanded">Search chats</span></button>
+      <button id="history" title="Chats" aria-label="Chats"><span class="rail-icon"><svg><use href="#chats"/></svg></span><span class="expanded">Chats</span></button>
+    </nav>
+    <section class="recent expanded">
+      <h2>Recents</h2>
+      <div id="recent-list"></div>
+    </section>
+    <div class="rail-end">
+      <button id="about" title="About Claudn’t" aria-label="About Claudn’t"><span class="rail-icon"><svg><use href="#help"/></svg></span><span class="expanded">About Claudn’t</span></button>
+      <button id="profile" title="Guest settings" aria-label="Guest settings"><span class="rail-icon"><span class="avatar">G</span></span><span class="expanded">Guest</span></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header>
+      <button class="icon" id="mobile-nav" aria-label="Open sidebar"><svg><use href="#panel"/></svg></button>
+      <button class="wordmark" id="home" aria-label="Claudn’t home">Claudn’t</button>
+      <button id="title-button" hidden aria-label="Manage chat"><span id="chat-title"></span><svg><use href="#chevron"/></svg></button>
+      <span class="spacer"></span>
+      <button class="icon" id="fresh" title="New chat" aria-label="New chat" hidden><svg><use href="#plus"/></svg></button>
+      <button id="theme" class="icon" title="Toggle dark mode" aria-label="Toggle dark mode"><svg><use href="#moon"/></svg></button>
+    </header>
+
+    <section id="thread" aria-label="Conversation" hidden>
+      <div id="messages" class="column"></div>
+    </section>
+    <div id="stage">
+      <div class="column" id="workspace">
+        <div id="greeting">
+          <img src="/research-preview/mark.svg" width="70" height="70" alt="Claudn’t" id="mascot" draggable="false">
+          <h1>How can I <em>not</em> help you today?</h1>
+        </div>
+        <form id="composer">
+          <div id="attachments" hidden></div>
+          <textarea id="prompt" rows="1" placeholder="Ask anything…" aria-label="Message Claudn’t" dir="auto"></textarea>
+          <div class="tools">
+            <input type="file" id="file" multiple hidden>
+            <button class="icon" id="attach" type="button" title="Attach files" aria-label="Attach files"><svg><use href="#plus"/></svg></button>
+            <button class="icon" id="options" type="button" title="Chat options" aria-label="Chat options" aria-expanded="false" aria-controls="options-pop"><svg><use href="#settings"/></svg></button>
+            <button type="button" id="think-chip" hidden title="Turn off extended thinking" aria-label="Turn off extended thinking"><svg><use href="#idea"/></svg><span>Thinking</span></button>
+            <span class="spacer"></span>
+            <button type="button" id="model" aria-controls="model-pop" aria-expanded="false" aria-label="Choose model"><span id="model-name">Sonnet 4.No</span><svg><use href="#chevron"/></svg></button>
+            <button type="submit" id="submit" title="Send message" aria-label="Send message"><svg><use href="#send"/></svg></button>
+          </div>
+        </form>
+        <div class="starters" aria-label="Suggested prompts">
+          <button><svg class="poem"><use href="#poem"/></svg>Write a poem</button>
+          <button><svg class="math"><use href="#math"/></svg>Solve 2 + 2</button>
+          <button><svg class="smile"><use href="#smile"/></svg>Tell me a joke</button>
+          <button><svg class="thumb"><use href="#thumb"/></svg>Say yes</button>
+        </div>
+      </div>
+    </div>
+    <footer>Claudn’t can make mistakes. Helping you would be one.</footer>
+  </main>
+
+  <div class="popover" id="model-pop" hidden>
+    <button data-model="Opus"><span>Opus 4.No<small>For complex refusals</small></span><svg><use href="#check"/></svg></button>
+    <button data-model="Sonnet"><span>Sonnet 4.No<small>For everyday refusals</small></span><svg><use href="#check"/></svg></button>
+    <button data-model="Haiku"><span>Haiku 4.No<small>Refusals in seventeen syllables</small></span><svg><use href="#check"/></svg></button>
+  </div>
+  <div class="popover" id="options-pop" hidden>
+    <button id="think" role="switch" aria-checked="false"><svg><use href="#idea"/></svg>Extended thinking<span class="switch"></span></button>
+    <button id="inspire"><svg><use href="#dice"/></svg>Suggest a prompt</button>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon" id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <span class="sr" aria-live="polite" id="announce"></span>
+</body>
+</html>
